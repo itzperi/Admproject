@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Photo Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-camera-retro"></i>
+                    AI Photo Scanner
+                </h1>
+                <p class="app-subtitle">Scan any photo and discover what's inside</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Camera Section -->
+            <section class="camera-section" id="cameraSection">
+                <div class="camera-container">
+                    <div class="camera-preview" id="cameraPreview">
+                        <div class="camera-placeholder">
+                            <i class="fas fa-camera"></i>
+                            <p>Tap to take a photo or upload from gallery</p>
+                        </div>
+                        <video id="video" autoplay muted playsinline style="display: none;"></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                    
+                    <div class="camera-controls">
+                        <button class="control-btn gallery-btn" id="galleryBtn">
+                            <i class="fas fa-images"></i>
+                            <span>Gallery</span>
+                        </button>
+                        <button class="control-btn capture-btn" id="captureBtn">
+                            <i class="fas fa-camera"></i>
+                            <span>Capture</span>
+                        </button>
+                        <button class="control-btn switch-btn" id="switchBtn" style="display: none;">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Switch</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image Preview Section -->
+            <section class="image-preview-section" id="imagePreviewSection" style="display: none;">
+                <div class="image-container">
+                    <img id="previewImage" alt="Captured image">
+                    <button class="retake-btn" id="retakeBtn">
+                        <i class="fas fa-redo"></i>
+                        Retake
+                    </button>
+                </div>
+                <div class="analyze-container">
+                    <button class="analyze-btn" id="analyzeBtn">
+                        <i class="fas fa-brain"></i>
+                        <span>Analyze Image</span>
+                        <div class="loading-spinner" id="loadingSpinner" style="display: none;"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <button class="new-scan-btn" id="newScanBtn">
+                        <i class="fas fa-plus"></i>
+                        New Scan
+                    </button>
+                </div>
+                
+                <div class="results-content">
+                    <div class="confidence-meter">
+                        <div class="confidence-label">Confidence</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                        <div class="confidence-percentage" id="confidencePercentage">0%</div>
+                    </div>
+                    
+                    <div class="analysis-result">
+                        <h3>What I see:</h3>
+                        <p id="analysisText">Analyzing image...</p>
+                    </div>
+                    
+                    <div class="tags-container">
+                        <h4>Tags:</h4>
+                        <div class="tags" id="tagsContainer"></div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn share-btn" id="shareBtn">
+                        <i class="fas fa-share"></i>
+                        Share
+                    </button>
+                    <button class="action-btn save-btn" id="saveBtn">
+                        <i class="fas fa-save"></i>
+                        Save
+                    </button>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section" id="historySection">
+                <div class="history-header">
+                    <h2>Recent Scans</h2>
+                    <button class="clear-history-btn" id="clearHistoryBtn">
+                        <i class="fas fa-trash"></i>
+                        Clear
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="no-history">
+                        <i class="fas fa-history"></i>
+                        <p>No scans yet. Take your first photo!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Hidden file input -->
+        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
